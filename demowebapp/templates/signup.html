@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Sign Up
+{% endblock %}
+
+{% block content %}
+
+<style>
+    body{
+        background:#f8f9fa;
+    }
+
+    .signup-box{
+        width:450px;
+        margin:60px auto;
+        background:#fff;
+        border-radius:10px;
+        box-shadow:0 0 10px rgba(0,0,0,.2);
+        overflow:hidden;
+    }
+
+    .signup-header{
+        background:#17a2b8;
+        color:white;
+        text-align:center;
+        padding:15px;
+    }
+
+    .signup-body{
+        padding:35px;
+    }
+
+    .btn-register{
+        border:1px solid #17a2b8;
+        color:#17a2b8;
+        background:white;
+    }
+
+    .btn-register:hover{
+        background:#17a2b8;
+        color:white;
+    }
+
+    .login-link{
+        text-align:center;
+        margin-top:15px;
+    }
+</style>
+
+<div class="signup-box">
+    {% for message in messages %}
+        <div class="alert alert-danger">
+            {{ message }}
+        </div>
+    {% endfor %}
+    <div class="signup-header">
+        <h2>Registration</h2>
+    </div>
+
+    <div class="signup-body">
+
+        <form method="POST" action="{% url 'usercreate' %}">
+            {% csrf_token %}
+
+            <input type="text" class="form-control mb-3" placeholder="First Name" name="fname">
+
+            <input type="text" class="form-control mb-3" placeholder="Last Name" name="lname">
+
+            <input type="text" class="form-control mb-3" placeholder="Username" name="username">
+
+            <input type="email" class="form-control mb-3" placeholder="Email" name="email">
+
+            <input type="password" class="form-control mb-3" placeholder="Strong Password" name="password">
+
+            <input type="password" class="form-control mb-4" placeholder="Confirm Password" name="cpassword">
+
+            <div class="text-center">
+                <button class="btn btn-register">
+                    Submit
+                </button>
+            </div>
+
+        </form>
+
+        <div class="login-link">
+            Already a member?
+            <a href="{% url 'loginpage' %}">Login</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
